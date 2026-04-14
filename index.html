@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <meta name="color-scheme" content="dark">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none';
+                   script-src 'self';
+                   style-src 'self';
+                   img-src 'self' data:;
+                   font-src 'self';
+                   connect-src 'none';
+                   object-src 'none';
+                   base-uri 'none';
+                   form-action 'none';
+                   frame-ancestors 'none';
+                   manifest-src 'self'">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+    <title>Kizuna Quest 3D - 絆の光</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main id="app">
+        <canvas id="game-canvas" aria-label="Kizuna Quest 3D ゲームキャンバス"></canvas>
+
+        <header id="hud" aria-live="polite">
+            <div class="hud-row">
+                <div class="hud-cell">
+                    <span class="hud-label">スコア</span>
+                    <span id="score" class="hud-value">0</span>
+                </div>
+                <div class="hud-cell">
+                    <span class="hud-label">絆クリスタル</span>
+                    <span id="collected" class="hud-value">0</span>
+                </div>
+                <div class="hud-cell">
+                    <span class="hud-label">タイム</span>
+                    <span id="time" class="hud-value">0.0</span>
+                </div>
+            </div>
+            <div class="hud-row">
+                <label class="hud-bond" for="bond-bar">
+                    <span class="hud-label">絆の強さ</span>
+                    <progress id="bond-bar" value="100" max="100"></progress>
+                    <span id="bond-value" class="hud-value">100</span>
+                </label>
+            </div>
+        </header>
+
+        <section id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+            <div class="overlay-inner">
+                <h1 id="overlay-title">絆 ― Kizuna Quest 3D</h1>
+                <p id="overlay-message">
+                    あなたとパートナーは一本の「絆の光」で結ばれています。<br>
+                    光の糸を切らさないように協力して絆クリスタルを集めよう。
+                </p>
+                <ul class="controls">
+                    <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> または <kbd>←↑↓→</kbd> で移動</li>
+                    <li><kbd>Space</kbd> でジャンプ</li>
+                    <li><kbd>Shift</kbd> でダッシュ</li>
+                    <li>パートナーから離れすぎると絆が切れるよ</li>
+                </ul>
+                <button id="start-btn" type="button" class="primary">スタート</button>
+                <p class="small-note">※ 本ゲームは外部通信を一切行いません (connect-src 'none')</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="vendor/three.min.js"
+            integrity="sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R"></script>
+    <script src="game.js" defer></script>
+</body>
+</html>
