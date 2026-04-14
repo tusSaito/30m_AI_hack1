@@ -1,0 +1,661 @@
+/* ===========================
+   絆 (Kizuna) - Bonds Theme
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@300;400;700&display=swap');
+
+/* System Japanese font stacks as fallbacks when Google Fonts is unavailable */
+
+:root {
+  --primary: #c0392b;
+  --primary-dark: #922b21;
+  --primary-light: #e74c3c;
+  --gold: #d4a843;
+  --gold-light: #f0c96b;
+  --dark: #1a0a0a;
+  --mid: #2d1a1a;
+  --cream: #fdf6ec;
+  --cream-dark: #f5e6cc;
+  --text-dark: #2c1010;
+  --text-mid: #5a3333;
+  --text-light: #f8f0e8;
+  --shadow: rgba(139, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'MS Gothic', sans-serif;
+  background-color: var(--dark);
+  color: var(--text-light);
+  overflow-x: hidden;
+}
+
+/* ===== CANVAS BACKGROUND ===== */
+#canvas-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 1;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(192, 57, 43, 0.15) 0%, rgba(26, 10, 10, 0.7) 70%);
+  z-index: -1;
+}
+
+.hero-kanji {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+  font-size: clamp(120px, 25vw, 260px);
+  font-weight: 700;
+  color: var(--primary);
+  text-shadow:
+    0 0 40px rgba(192, 57, 43, 0.6),
+    0 0 80px rgba(192, 57, 43, 0.3),
+    0 0 120px rgba(192, 57, 43, 0.15);
+  line-height: 1;
+  animation: pulse-glow 3s ease-in-out infinite alternate;
+  cursor: default;
+  user-select: none;
+}
+
+@keyframes pulse-glow {
+  from {
+    text-shadow:
+      0 0 30px rgba(192, 57, 43, 0.5),
+      0 0 60px rgba(192, 57, 43, 0.25),
+      0 0 100px rgba(192, 57, 43, 0.1);
+  }
+  to {
+    text-shadow:
+      0 0 50px rgba(192, 57, 43, 0.8),
+      0 0 100px rgba(192, 57, 43, 0.4),
+      0 0 150px rgba(192, 57, 43, 0.2);
+  }
+}
+
+.hero-reading {
+  font-size: clamp(18px, 3vw, 28px);
+  letter-spacing: 0.5em;
+  color: var(--gold);
+  margin-top: 0.5rem;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+.hero-title {
+  font-size: clamp(14px, 2vw, 20px);
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 0.25rem;
+  font-weight: 300;
+}
+
+.hero-tagline {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: var(--cream);
+  margin-top: 2.5rem;
+  line-height: 1.8;
+  max-width: 600px;
+  opacity: 0;
+  animation: fade-in-up 1.5s ease forwards 0.8s;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  animation: float 2s ease-in-out infinite;
+}
+
+.scroll-hint .arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+  transform: rotate(45deg);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== SECTION SHARED ===== */
+section {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2rem;
+}
+
+.section-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+  font-size: clamp(28px, 5vw, 48px);
+  color: var(--cream);
+  margin-bottom: 2rem;
+  line-height: 1.4;
+}
+
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to right, var(--primary), var(--gold));
+  margin-bottom: 2.5rem;
+  border-radius: 2px;
+}
+
+/* ===== WHAT IS KIZUNA SECTION ===== */
+.what-section {
+  background: linear-gradient(to bottom, var(--dark), var(--mid));
+}
+
+.what-section .section-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.what-text p {
+  font-size: clamp(15px, 1.8vw, 18px);
+  line-height: 2;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 1.5rem;
+}
+
+.what-text p:last-child {
+  margin-bottom: 0;
+}
+
+.what-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kanji-display {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+  font-size: 180px;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(192, 57, 43, 0.5);
+  position: relative;
+  line-height: 1;
+  transition: all 0.4s ease;
+}
+
+.kanji-display:hover {
+  -webkit-text-stroke: 2px var(--primary);
+  text-shadow: 0 0 40px rgba(192, 57, 43, 0.4);
+}
+
+/* ===== FORMS OF BONDS SECTION ===== */
+.forms-section {
+  background: var(--mid);
+}
+
+.bonds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.bond-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.bond-card:hover {
+  background: rgba(192, 57, 43, 0.1);
+  border-color: rgba(192, 57, 43, 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(192, 57, 43, 0.2);
+}
+
+.bond-icon {
+  font-size: 40px;
+  margin-bottom: 1rem;
+}
+
+.bond-name {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+  font-size: 22px;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
+.bond-name-en {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.bond-desc {
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ===== QUOTE SECTION ===== */
+.quote-section {
+  background: linear-gradient(135deg, var(--mid) 0%, var(--dark) 100%);
+  text-align: center;
+}
+
+.quote-carousel {
+  position: relative;
+  height: 160px;
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.quote-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.quote-item.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.quote-text {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+  font-size: clamp(18px, 3vw, 26px);
+  color: var(--cream);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.quote-text::before {
+  content: '「';
+  color: var(--primary);
+  margin-right: 0.1em;
+}
+
+.quote-text::after {
+  content: '」';
+  color: var(--primary);
+  margin-left: 0.1em;
+}
+
+.quote-source {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.15em;
+}
+
+.quote-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.quote-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 0;
+}
+
+.quote-dot.active {
+  background: var(--primary);
+  transform: scale(1.3);
+}
+
+/* ===== MESSAGE WALL SECTION ===== */
+.messages-section {
+  background: var(--dark);
+}
+
+.message-form {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(192, 57, 43, 0.25);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 3rem;
+}
+
+.message-form h3 {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+  font-size: 20px;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.1em;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--cream);
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'MS Gothic', sans-serif;
+  font-size: 15px;
+  transition: border-color 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--primary);
+  background: rgba(192, 57, 43, 0.08);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group select option {
+  background: var(--mid);
+  color: var(--cream);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.85rem 2.5rem;
+  font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'MS Gothic', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(192, 57, 43, 0.4);
+}
+
+.message-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.message-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  animation: card-appear 0.5s ease forwards;
+  opacity: 0;
+}
+
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.message-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 4px 0 0 4px;
+}
+
+.message-card.type-family::before { background: #e74c3c; }
+.message-card.type-friendship::before { background: #3498db; }
+.message-card.type-love::before { background: #e91e63; }
+.message-card.type-community::before { background: #27ae60; }
+.message-card.type-other::before { background: var(--gold); }
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.message-from {
+  font-weight: 500;
+  color: var(--cream);
+  font-size: 15px;
+}
+
+.message-type-badge {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+}
+
+.message-to {
+  font-size: 13px;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.message-text {
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== CONNECTION VISUALIZATION SECTION ===== */
+.network-section {
+  background: linear-gradient(to bottom, var(--dark), var(--mid));
+  text-align: center;
+}
+
+#network-canvas {
+  width: 100%;
+  max-width: 700px;
+  height: 400px;
+  margin: 0 auto;
+  display: block;
+  border-radius: 16px;
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  background: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.network-hint {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 1rem;
+  letter-spacing: 0.1em;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.5);
+  border-top: 1px solid rgba(192, 57, 43, 0.2);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.footer-kanji {
+  font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', Georgia, serif;
+  font-size: 48px;
+  color: rgba(192, 57, 43, 0.4);
+  margin-bottom: 1rem;
+}
+
+.footer-text {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.2em;
+  line-height: 2;
+}
+
+/* ===== SCROLL ANIMATION ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .what-section .section-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .what-visual {
+    display: none;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .bonds-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .bonds-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== NOTIFICATION ===== */
+.notification {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: white;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  z-index: 1000;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  white-space: nowrap;
+  box-shadow: 0 8px 30px rgba(192, 57, 43, 0.4);
+}
+
+.notification.show {
+  transform: translateX(-50%) translateY(0);
+}
