@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>絆 — Kizuna | 人と人をつなぐもの</title>
+  <meta name="description" content="絆（きずな）— 人と人との深いつながりと絆を称えるウェブサイト。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Particle background canvas -->
+  <canvas id="canvas-bg" aria-hidden="true"></canvas>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" aria-label="メインビジュアル">
+    <div class="hero-kanji" role="img" aria-label="絆">絆</div>
+    <div class="hero-reading">き ず な</div>
+    <div class="hero-title">Kizuna — Bond</div>
+    <p class="hero-tagline">
+      人と人との深いつながり。<br />
+      言葉を超えて、心から心へと届く、<br />
+      かけがえのない絆を大切に。
+    </p>
+    <div class="scroll-hint" aria-hidden="true">
+      <span>スクロール</span>
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT IS KIZUNA ===== -->
+  <section class="what-section" aria-labelledby="what-title">
+    <div class="section-inner">
+      <div class="what-text reveal">
+        <div class="section-label">絆とは</div>
+        <h2 class="section-title" id="what-title">人と人をつなぐ、<br />目に見えない力</h2>
+        <div class="section-divider"></div>
+        <p>
+          「絆」という言葉は、もともと馬や牛などの動物をつなぎとめる綱を意味していました。
+          時代を経て、その意味は人と人との切っても切れない深いつながりへと変わりました。
+        </p>
+        <p>
+          絆は、困難な時にこそ輝きます。災害、別れ、喪失——そんな試練の中で、
+          人は互いに手を差し伸べ、支え合い、そのつながりをさらに深めてきました。
+        </p>
+        <p>
+          家族の愛、親友との信頼、地域の温もり——絆の形はさまざまですが、
+          その根底にあるのは、「あなたのことが大切だ」というシンプルな気持ちです。
+        </p>
+      </div>
+      <div class="what-visual reveal">
+        <div class="kanji-display" aria-hidden="true">絆</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORMS OF BONDS ===== -->
+  <section class="forms-section" aria-labelledby="forms-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label">絆の形</div>
+        <h2 class="section-title" id="forms-title">さまざまな絆</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="bonds-grid">
+        <div class="bond-card reveal">
+          <div class="bond-icon">👨‍👩‍👧‍👦</div>
+          <div class="bond-name">家族の絆</div>
+          <div class="bond-name-en">Family Bond</div>
+          <p class="bond-desc">
+            血のつながりを超えて育まれる、無条件の愛と支え。
+            笑い、涙、共に過ごした時間が積み重なり、かけがえのない絆となる。
+          </p>
+        </div>
+        <div class="bond-card reveal">
+          <div class="bond-icon">🤝</div>
+          <div class="bond-name">友情の絆</div>
+          <div class="bond-name-en">Friendship Bond</div>
+          <p class="bond-desc">
+            選んで築く大切なつながり。互いを認め、尊重し合い、
+            どんな時でも傍にいてくれる友の存在は、人生の宝物。
+          </p>
+        </div>
+        <div class="bond-card reveal">
+          <div class="bond-icon">💕</div>
+          <div class="bond-name">愛の絆</div>
+          <div class="bond-name-en">Love Bond</div>
+          <p class="bond-desc">
+            心と心が深く共鳴するもの。言葉がなくても伝わる温もり、
+            ともに歩む誓いの中に宿る、特別なつながり。
+          </p>
+        </div>
+        <div class="bond-card reveal">
+          <div class="bond-icon">🌸</div>
+          <div class="bond-name">地域の絆</div>
+          <div class="bond-name-en">Community Bond</div>
+          <p class="bond-desc">
+            同じ土地に生きる人々が紡ぐつながり。助け合い、
+            分かち合いながら、共に地域を守り育てる絆。
+          </p>
+        </div>
+        <div class="bond-card reveal">
+          <div class="bond-icon">⚽</div>
+          <div class="bond-name">仲間の絆</div>
+          <div class="bond-name-en">Teamwork Bond</div>
+          <p class="bond-desc">
+            共通の目標に向かって共に挑む仲間との絆。
+            汗と努力を分かち合うことで生まれる、特別な連帯感。
+          </p>
+        </div>
+        <div class="bond-card reveal">
+          <div class="bond-icon">🌍</div>
+          <div class="bond-name">人類の絆</div>
+          <div class="bond-name-en">Human Bond</div>
+          <p class="bond-desc">
+            国境も言語も超えて、同じ地球に生きる人間同士が感じる
+            つながり。共感と思いやりが、世界を一つにする。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUOTES ===== -->
+  <section class="quote-section" aria-labelledby="quote-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label">言葉</div>
+        <h2 class="section-title" id="quote-title">絆にまつわる言葉たち</h2>
+        <div class="section-divider" style="margin: 0 auto 2.5rem;"></div>
+      </div>
+      <div class="quote-carousel reveal" role="region" aria-label="名言カルーセル">
+        <div class="quote-item" role="group">
+          <p class="quote-text">絆は距離では測れない。心と心がつながっている限り、どんなに遠くても一つだ。</p>
+          <div class="quote-source">— 古い日本のことわざより</div>
+        </div>
+        <div class="quote-item" role="group">
+          <p class="quote-text">人と人との絆こそが、嵐の中でも揺るがない大地のようなものだ。</p>
+          <div class="quote-source">— 無名</div>
+        </div>
+        <div class="quote-item" role="group">
+          <p class="quote-text">一人の涙は一粒の雫、みんなの絆は大きな川になる。</p>
+          <div class="quote-source">— 日本の教え</div>
+        </div>
+        <div class="quote-item" role="group">
+          <p class="quote-text">絆は言葉ではなく、共に過ごした時間と思い出の中に宿る。</p>
+          <div class="quote-source">— 無名</div>
+        </div>
+        <div class="quote-item" role="group">
+          <p class="quote-text">困難な時こそ、人々の絆の強さが試される。そしてその絆は、乗り越えるたびに深まる。</p>
+          <div class="quote-source">— 無名</div>
+        </div>
+      </div>
+      <div class="quote-dots" role="tablist" aria-label="名言の選択">
+        <button class="quote-dot" role="tab" aria-label="名言 1"></button>
+        <button class="quote-dot" role="tab" aria-label="名言 2"></button>
+        <button class="quote-dot" role="tab" aria-label="名言 3"></button>
+        <button class="quote-dot" role="tab" aria-label="名言 4"></button>
+        <button class="quote-dot" role="tab" aria-label="名言 5"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NETWORK VISUALIZATION ===== -->
+  <section class="network-section" aria-labelledby="network-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label">つながりの可視化</div>
+        <h2 class="section-title" id="network-title">絆のネットワーク</h2>
+        <div class="section-divider" style="margin: 0 auto 2.5rem;"></div>
+      </div>
+      <canvas id="network-canvas" aria-label="絆のネットワーク図" role="img"></canvas>
+      <p class="network-hint">ノードにカーソルを合わせると、つながりが光ります</p>
+    </div>
+  </section>
+
+  <!-- ===== MESSAGE WALL ===== -->
+  <section class="messages-section" aria-labelledby="messages-title">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-label">あなたの絆を伝えよう</div>
+        <h2 class="section-title" id="messages-title">絆のメッセージ</h2>
+        <div class="section-divider"></div>
+        <p style="color: rgba(255,255,255,0.6); margin-bottom: 2.5rem; font-size: 15px; line-height: 1.8;">
+          大切な人への感謝、変わらぬ友情、日頃言えない思いをここに綴ってください。<br />
+          あなたの言葉が、誰かの心を温めるかもしれません。
+        </p>
+      </div>
+
+      <!-- Message Form -->
+      <div class="reveal">
+        <form class="message-form" id="message-form" novalidate>
+          <h3>✉ メッセージを送る</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="msg-from">あなたの名前（ニックネーム可）</label>
+              <input type="text" id="msg-from" name="from" placeholder="例：花子" required maxlength="30" />
+            </div>
+            <div class="form-group">
+              <label for="msg-to">誰へ？</label>
+              <input type="text" id="msg-to" name="to" placeholder="例：お母さんへ" required maxlength="50" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label for="msg-text">メッセージ</label>
+              <textarea id="msg-text" name="text" placeholder="あなたの絆を言葉にしてみてください..." required maxlength="300"></textarea>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="msg-type">絆の種類</label>
+              <select id="msg-type" name="type">
+                <option value="family">👨‍👩‍👧‍👦 家族</option>
+                <option value="friendship">🤝 友情</option>
+                <option value="love">💕 愛</option>
+                <option value="community">🌸 コミュニティ</option>
+                <option value="other">✨ その他</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">メッセージを投稿する 絆</button>
+        </form>
+      </div>
+
+      <!-- Message Wall -->
+      <div class="message-wall reveal" id="message-wall" aria-label="投稿されたメッセージ一覧" aria-live="polite">
+        <!-- Messages rendered by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-kanji" aria-hidden="true">絆</div>
+    <p class="footer-text">
+      きずな — Kizuna<br />
+      大切な人との絆を、いつまでも。<br /><br />
+      <span style="font-size: 12px; opacity: 0.6;">© 2024 Kizuna Project — 30m AI Hack</span>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
